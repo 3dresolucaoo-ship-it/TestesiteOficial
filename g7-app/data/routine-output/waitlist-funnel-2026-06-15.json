@@ -1,0 +1,36 @@
+{
+  "date": "2026-06-15",
+  "generated_at": "2026-06-15T09:00:00-03:00",
+  "periodo_24h": {
+    "total_novos": 0,
+    "completed_step_2": 0,
+    "pct_step_2": null,
+    "utm_breakdown": {}
+  },
+  "acumulado": {
+    "total_waitlist": 3,
+    "total_step_2": 0,
+    "pct_step_2": 0,
+    "total_email_confirmado": 0,
+    "total_convertidos": 0,
+    "top_utm_sources": [
+      { "utm_source": "direct", "total": 3, "pct": 100 }
+    ]
+  },
+  "tendencia_7d": {
+    "novos_ultimos_7d": 0,
+    "novos_7d_anteriores": 0,
+    "crescimento_pct": null,
+    "media_diaria_7d": 0,
+    "status": "sem_movimento"
+  },
+  "tempo_medio_step2_minutos": null,
+  "notas": [
+    "3 leads acumulados sao todos de mais de 14 dias atras (provavelmente testes de dev)",
+    "0 confirmacoes de email - Resend pode nao estar ativo em prod ou leads sao testes",
+    "0 completaram etapa 2 - funil nao atingiu usuarios reais ainda",
+    "UTM nao configurado nos links de divulgacao - 100% entradas como direct",
+    "Soft launch 13/06 ocorreu ha 2 dias - sem entradas novas pos-launch detectadas"
+  ],
+  "schema_note": "Etapa 2 definida como whatsapp IS NOT NULL AND business_name IS NOT NULL (coluna 'step' nao existe)"
+}
