@@ -1,0 +1,88 @@
+{
+  "date": "2026-06-16",
+  "hora_brt": "06:00",
+  "status": "ALERTA_AMARELO",
+  "checked_at": "2026-06-16T09:00Z",
+  "routes": {
+    "hayzer_com_br": {
+      "status": 200,
+      "ok": true,
+      "note": "200 OK via WebFetch. Conteudo da landing carregado (Hero, waitlist, features). Sem 503/bot-protection hoje."
+    },
+    "calculadora": {
+      "status": 200,
+      "ok": true,
+      "note": "200 OK via WebFetch. Calculadora renderizada com elementos interativos."
+    },
+    "waitlist": {
+      "status": 200,
+      "ok": true,
+      "note": "200 OK. Retorna 'Carregando...' inicial (CSR — Next.js hidrata no cliente). Comportamento esperado para rota autenticada/SSR."
+    },
+    "calculadora_pro": {
+      "status": 404,
+      "ok": false,
+      "expected": true,
+      "note": "404 esperado (ADR-024: Calc Pro freemium revogada 21/05). 13o dia consecutivo. Nao e alerta critico."
+    }
+  },
+  "routes_ok": "3/4",
+  "routes_note": "3 rotas confirmadas 200. /calculadora/pro 404 esperado por ADR-024.",
+  "vercel": {
+    "production_deploy_id": "dpl_GAwdu3mp65vXcLgv49kCa6L3GRd2",
+    "production_sha": "409684f",
+    "production_sha_full": "409684fa760728e242fc6b17510d145f511e704e",
+    "production_commit_msg": "monitoring: error-scan 2026-06-16",
+    "production_status": "READY",
+    "production_target": "production",
+    "production_created_ts": 1781572070398,
+    "production_since_utc": "2026-06-16T01:07Z",
+    "production_age_hours": 8,
+    "deploys_checked": 20,
+    "deploys_errors": 0,
+    "deploys_building_gt30min": 0,
+    "deploys_note": "Todos 20 listados READY. 2 deploys em target=production nas ultimas 24h (6f5ce76 de 15/06 e 409684f de 16/06, ambos via monitoring automation). Pipeline saudavel."
+  },
+  "supabase": {
+    "project_id": "sqyrkisnllrgylnxwudu",
+    "project_status": "ACTIVE_HEALTHY",
+    "health_check": "OK",
+    "waitlist_leads_total": 3,
+    "waitlist_leads_new_24h": 0,
+    "waitlist_note": "D+3 pos soft launch (13/06). Acumulado: 3 leads de teste (maio). Ainda sem leads reais captados.",
+    "notifications_table": true,
+    "search_index_exists": false,
+    "search_index_note": "AUSENTE em information_schema.tables e information_schema.views (qualquer schema). Inconsistente com D+1/D+2 que reportavam OK via to_regclass. Verificar: pode ser objeto fora do information_schema standard (pg_class). 4o dia de inconsistencia."
+  },
+  "performance": {
+    "available": false,
+    "reason": "VERCEL_API_TOKEN ausente no ambiente de execucao",
+    "consecutive_days_missing": 26,
+    "lcp": null,
+    "inp": null,
+    "cls": null
+  },
+  "alerts": [
+    {
+      "severity": "yellow",
+      "item": "calculadora_pro_404_esperado",
+      "msg": "/calculadora/pro 404. Esperado (ADR-024). 13o dia consecutivo. Nao e outage."
+    },
+    {
+      "severity": "yellow",
+      "item": "search_index_ausente",
+      "msg": "search_index nao encontrado em information_schema. Verificar via to_regclass (SELECT to_regclass('public.search_index')). Se ausente, GlobalSearch pode estar degradado."
+    },
+    {
+      "severity": "yellow",
+      "item": "performance_token_ausente",
+      "msg": "VERCEL_API_TOKEN ausente ha 26 dias consecutivos. Core Web Vitals indisponiveis. Bloqueador para medicao de LCP/INP/CLS."
+    },
+    {
+      "severity": "yellow",
+      "item": "waitlist_zero_leads_d3",
+      "msg": "0 leads novas em 24h. D+3 pos soft launch com apenas 3 leads acumulados (todos de teste maio). Expectativa: captacao real ainda nao iniciada com grupo WhatsApp Beta."
+    }
+  ],
+  "summary": "ALERTA AMARELO — D+3 pos soft launch. Site ok (3/4 rotas 200). Vercel READY sem erros. Supabase ACTIVE_HEALTHY. Sem P0. Alertas amarelos: /calculadora/pro 404 esperado (ADR-024), search_index inconclusivo, VERCEL_API_TOKEN ausente (CWV bloqueados), 0 leads reais captados."
+}
