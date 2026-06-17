@@ -1,0 +1,354 @@
+{
+  "timestamp": "2026-06-17",
+  "versao": "1.0",
+  "proxima_execucao": "2026-06-24",
+  "nota": "Primeira execucao da rotina — sem baseline anterior. Proxima rodada compara contra este snapshot.",
+  "resumo_executivo": {
+    "mudancas_principais": [
+      "Bambu Lab lancou A2L (impressora grande formato 330x320mm) em 01/06/2026 — US$469-569, pre-venda no BR sem preco oficial",
+      "Tiny ERP promo agressiva: 30% OFF + IA ilimitada nos primeiros 3 meses, valida ate 30/06/2026",
+      "AppCustos3D diferencial tecnico confirmado: Smart Production (leitura automatica de .gcode) — feature que Hayzer nao tem"
+    ],
+    "oportunidade": "Integracao Meshy+MakerWorld (marco/2026) democratiza acesso de nao-designers via IA foto-para-modelo — novos makers entrando no mercado sem experiencia em CAD, com necessidade imediata de ferramenta de gestao",
+    "ameaca": "AppCustos3D iterando em automacao tecnica (.gcode) consolida posicao com maker tecnico. Com preco mais baixo (R$29,90) e feature unica de automacao, pode solidificar base antes do soft launch Hayzer (13/06)",
+    "frases_ancora_novas": [
+      "Sistema #1 em Gestao de Impressao 3D — Transforme seu Hobby em um Negocio Lucrativo [3D Control]",
+      "Pare de decidir no escuro. Custo e margem visiveis na impressao 3D. [AppCustos3D]",
+      "Gerencie sua operacao 3D de forma inteligente [MakerFlow3D]",
+      "ZoomCalc3D: Precificacao inteligente para impressao 3D — transforma a gestao financeira do seu negocio maker com inteligencia e precisao [ZoomCalc3D]",
+      "Gestao inteligente para vender mais e se preocupar menos [Bling]"
+    ]
+  },
+  "concorrentes_saas_calculadoras": [
+    {
+      "nome": "MakerFlow3D",
+      "url": "https://makerflow3d.com.br",
+      "status": "online",
+      "tipo": "SaaS gestao completa",
+      "preco": {
+        "trial": "7 dias gratis (10 creditos)",
+        "mensal": "R$ 29,90/mes (100 creditos)",
+        "trimestral": "R$ 69,90/trimestre (250 creditos)",
+        "anual": "nao identificado"
+      },
+      "features": [
+        "Dashboard com metricas em tempo real",
+        "Gestao completa de vendas e estoque",
+        "Fila de producao visual",
+        "Calculadora 3D (custos, filamento, energia)",
+        "Gestao financeira com margem exata",
+        "Integracao Mercado Livre e Shopee (OAuth)",
+        "Controle individual de maquinas 3D",
+        "Analise de mercado com IA (plano PRO)"
+      ],
+      "frase_ancora": "Gerencie sua operacao 3D de forma inteligente",
+      "novidades": "Nenhuma novidade recente identificada nos ultimos 7 dias",
+      "ameaca_hayzer": "ALTA — SaaS gestao completa, preco identico ao tier basico Hayzer estimado, integracao ML+Shopee ja implementada"
+    },
+    {
+      "nome": "3D Control",
+      "url": "https://3dcontrol.com.br",
+      "status": "online",
+      "tipo": "SaaS gestao completa",
+      "preco": {
+        "unico": "R$ 39,99/mes (plano unico, sem tiers)"
+      },
+      "features": [
+        "Dashboard financeiro com metricas em tempo real",
+        "Gestao de pedidos com calculo automatico de custos",
+        "Controle de filamentos e estoque",
+        "Frota de impressoras (depreciacao e ROI)",
+        "CRM integrado com ranking de clientes",
+        "Suporte multi-plataforma (Shopee, ML, Elo7, Instagram)",
+        "Relatorios e analises avancadas"
+      ],
+      "frase_ancora": "Sistema #1 em Gestao de Impressao 3D — Transforme seu Hobby em um Negocio Lucrativo",
+      "novidades": "Nenhuma novidade identificada. Copyright 2026.",
+      "ameaca_hayzer": "ALTA — posicionamento direto como '#1', plano flat sem friction, cobre gestao completa"
+    },
+    {
+      "nome": "AppCustos3D",
+      "url": "https://appcustos3d.com.br",
+      "status": "online",
+      "tipo": "SaaS gestao completa",
+      "preco": {
+        "basic_mensal": "R$ 29,90/mes",
+        "basic_semestral": "R$ 17,00/mes (R$ 102,00 total)",
+        "pro_mensal": "R$ 69,90/mes",
+        "pro_semestral": "R$ 36,00/mes (R$ 216,00 total)",
+        "desconto_anual": "20%",
+        "trial": "3 dias gratis"
+      },
+      "features": [
+        "Gestao de estoque com custo medio ponderado",
+        "Calculo de custo real (energia e depreciacao)",
+        "Smart Production — leitor .gcode automatico",
+        "Importacao de pedidos via planilha (Shopee/ML)",
+        "Analise tecnica de arquivos .gcode",
+        "Simulador de orcamentos",
+        "Rastreio de pedido com link publico para clientes",
+        "Relatorios avancados e historico de producao",
+        "Integracao WhatsApp para propostas automatizadas"
+      ],
+      "frase_ancora": "Pare de decidir no escuro. Custo e margem visiveis na impressao 3D.",
+      "novidades": "Nenhuma novidade identificada nos ultimos 7 dias",
+      "ameaca_hayzer": "ALTA — mais barato na entrada (R$29,90), diferencial tecnico unico (leitura .gcode) que Hayzer nao tem"
+    },
+    {
+      "nome": "ZoomCalc3D",
+      "url": "https://zoomdigital.com.br/zoomcalc3d-precificacao-inteligente-para-impressao-3d",
+      "status": "online",
+      "tipo": "Calculadora gratuita (nao-SaaS)",
+      "preco": {
+        "unico": "100% gratuito"
+      },
+      "features": [
+        "Configuracao de maquinas (watts, custo energia, vida util)",
+        "Gestao de estoque de filamentos",
+        "Calculo de custos (material, energia, depreciacao, MAO de obra)",
+        "Multi-materiais (PLA, PETG, ABS, TPU, ASA, resina)",
+        "ROI/Payback",
+        "Margem de risco para falhas",
+        "Historico de projetos com exportacao CSV",
+        "Envio de orcamento via WhatsApp",
+        "Integracao com IA (Google Gemini)"
+      ],
+      "frase_ancora": "ZoomCalc3D: Precificacao inteligente para impressao 3D",
+      "novidades": "Post atualizado em jan/2026 mencionando nova versao com IA e integracao com slicers",
+      "ameaca_hayzer": "MEDIA — rouba topo de funil, nao substitui gestao completa. Gratuito reduz disposicao a pagar"
+    },
+    {
+      "nome": "PrintWorks3D",
+      "url": "https://www.printworks3d.com.br",
+      "status": "offline",
+      "tipo": "indeterminado",
+      "preco": null,
+      "features": [],
+      "frase_ancora": null,
+      "novidades": "Site vazio — so exibe titulo sem conteudo",
+      "ameaca_hayzer": "NULA — inativo"
+    },
+    {
+      "nome": "3DLab Calculadora",
+      "url": "https://3dlab.com.br/calculadora-de-preco-impressao-3d",
+      "status": "bloqueado_403",
+      "tipo": "calculadora",
+      "preco": null,
+      "features": [],
+      "frase_ancora": null,
+      "novidades": "Nao acessivel — retornou HTTP 403",
+      "ameaca_hayzer": "DESCONHECIDA"
+    },
+    {
+      "nome": "3D Prime Calculadora",
+      "url": "https://3dprime.com.br/calculadora-de-custo-de-impressao-3d",
+      "status": "online",
+      "tipo": "Calculadora gratuita (isca e-commerce de filamentos)",
+      "preco": {
+        "unico": "Gratuito"
+      },
+      "features": [
+        "Selecao de material (PLA, ABS, PETG, etc.)",
+        "Calculo automatico de preco do filamento",
+        "Consumo de energia por modelo de impressora (Ender 3, Bambu A1, X1C)",
+        "MAO de obra, custos fixos, margem",
+        "Geracao de orcamento em PDF com logo personalizada"
+      ],
+      "frase_ancora": "Calcule o custo real da sua impressao 3D",
+      "novidades": "Nenhuma novidade recente",
+      "ameaca_hayzer": "BAIXA — instrumento de venda de filamentos, nao produto SaaS"
+    },
+    {
+      "nome": "custos3d.com.br",
+      "url": "https://custos3d.com.br",
+      "status": "offline",
+      "tipo": "dominio morto",
+      "preco": null,
+      "features": [],
+      "frase_ancora": null,
+      "novidades": "Dominio estacionado Hostinger — produto nao existe mais",
+      "ameaca_hayzer": "NULA"
+    }
+  ],
+  "erps_generalistas": [
+    {
+      "nome": "Bling",
+      "url": "https://www.bling.com.br",
+      "preco": {
+        "cobalto": "R$ 55/mes (R$ 660/ano) — ate 200 pedidos, 5 usuarios",
+        "titanio": "a partir de R$ 120/mes (R$ 1.440/ano) — ate 5.000 pedidos, 50 usuarios",
+        "diamante": "R$ 650/mes (R$ 7.800/ano) — ate 10.000 pedidos, 100 usuarios",
+        "elite": "sob consulta — usuarios ilimitados"
+      },
+      "features_destaque": [
+        "ERP 100% online",
+        "Gestao de vendas, estoque e logistica",
+        "Financas + Conta Digital PJ",
+        "250+ integracoes",
+        "80+ automacoes",
+        "NFe/NFCe/NFSe ilimitada",
+        "NOVO: integracao Envios por Melhor Envio"
+      ],
+      "frase_ancora": "Gestao inteligente para vender mais e se preocupar menos, tem no Bling!",
+      "novidades": "Nova integracao Envios por Melhor Envio (marcada como NOVO na secao logistica). Plano Elite lancado para grandes operacoes.",
+      "ameaca_hayzer": "MEDIA — ERP generalista caro para maker PJ pequeno. Risco de makers formalizados migrarem para Bling antes de conhecer Hayzer"
+    },
+    {
+      "nome": "Tiny (Olist Tiny)",
+      "url": "https://tiny.com.br",
+      "preco": {
+        "avance": "R$ 66/mes",
+        "construa": "R$ 177/mes (R$ 159,30 com promo 3 meses ate 30/06)",
+        "impulsione": "R$ 390/mes (R$ 312 com promo)",
+        "domine": "R$ 948/mes (R$ 663,60 com promo)"
+      },
+      "features_destaque": [
+        "NFe, NFCe, NFSe",
+        "Gestao de estoque com frete integrado",
+        "Importacao automatica de pedidos (Construa+)",
+        "Agentes de IA com creditos ilimitados (promo ate 30/06/2026)",
+        "CRM integrado",
+        "Conciliacao bancaria",
+        "Conta Digital (PIX, boletos, transferencias)"
+      ],
+      "frase_ancora": "Sistema ERP com ate 30% OFF",
+      "novidades": "ALERTA: Promo agressiva — 30% OFF primeiros 3 meses + IA ilimitada inclusa, valida ate 30/06/2026 (13 dias restantes). Rebranding para Olist Tiny com 100+ integracoes.",
+      "ameaca_hayzer": "ALTA NO CURTO PRAZO — promo expira 3 dias apos soft launch Hayzer (13/06). Makers que precisam de NF podem cair no funil Tiny"
+    }
+  ],
+  "hotmart_cursos": [
+    {
+      "nome": "3D Impact",
+      "instrutor": "Flavio Santos",
+      "preco": "nao exibido publicamente",
+      "avaliacoes": 33,
+      "estrelas": 4.9,
+      "ranking": 1
+    },
+    {
+      "nome": "Curso de Impressao 3D Intensivo",
+      "instrutor": "3D Lab",
+      "preco": "nao exibido publicamente",
+      "avaliacoes": 10,
+      "estrelas": 4.8,
+      "ranking": 2
+    },
+    {
+      "nome": "Dominando a Impressao 3D Odontologica",
+      "instrutor": "Rafael Carlos Sabiao Aranha",
+      "preco": "nao exibido publicamente",
+      "avaliacoes": 11,
+      "estrelas": 4.6,
+      "ranking": 3
+    },
+    {
+      "nome": "Curso Completo IMPRESSAO 3D - by Lello (BrMakers)",
+      "instrutor": "By Lello",
+      "preco": "preco promocional de lancamento (valor nao exibido)",
+      "avaliacoes": 4,
+      "estrelas": 5.0,
+      "ranking": 4
+    },
+    {
+      "nome": "IMPRESSAO 3D DO ZERO! Aprenda os primeiros passos para se tornar um profissional",
+      "instrutor": "Smart Printer 3D",
+      "preco": "nao exibido publicamente",
+      "avaliacoes": "desconhecido",
+      "estrelas": "desconhecido",
+      "ranking": 5
+    }
+  ],
+  "bambu_lab": {
+    "novidades_semana": [
+      {
+        "titulo": "Lancamento global da Bambu Lab A2L",
+        "data": "2026-06-01",
+        "tipo": "hardware",
+        "resumo": "Impressora FDM de grande formato 330x320x325mm (105% maior que a linha padrao). Preco: US$469 (simples) / US$569 (Combo com AMS Lite). Suporte a ate 19 cores simultaneas. Extrusor servo PMSM com circuito fechado. Motor Noise Cancellation. Compensacao adaptativa de vibracao com calibracao multiponto. 49dB no modo silencioso. Suporta modulo de corte (vinil, couro, papel). NAO suporta modulo laser (open-frame). No Brasil: pre-venda em MakerHero, 3D Prime, Fozit, GTMax3D — preco em BRL ainda nao oficial (estimativa R$4.000-6.500).",
+        "impacto_hayzer": "Makers de impressao grande formato sao o perfil mais alto valor do nosso ICP — aumento de equipamento premium = maior necessidade de gestao de ROI e financeiro"
+      },
+      {
+        "titulo": "Firmware Motor Noise Cancellation (X1/X1C, P1S, A1)",
+        "data": "2026-06 (data exata nao confirmada)",
+        "tipo": "firmware",
+        "resumo": "Atualizacao de firmware para reducao de ruido dos motores durante movimentos longos. Data e versao exatas nao confirmadas (bambulab.com/pt-br/news retornou HTTP 403).",
+        "impacto_hayzer": "Baixo — melhoria de experiencia do usuario final, nao altera dinamica de gestao do negocio"
+      }
+    ]
+  },
+  "makerworld": {
+    "trending_vol14_semana": "08-14 junho 2026",
+    "trending_vol13_semana": "01-07 junho 2026",
+    "categorias_trending": [
+      "#ChildrensToys e RC (vol.14 — brinquedos e radio-controlados)",
+      "#MokuSystem (vol.13 — organizadores de mesa modulares)",
+      "Articulados e figuras realistas (Stork 1:4 Scale)",
+      "Iluminacao LED impressa (Lamps, WLED)",
+      "Robotica maker (RC robots, wheeled-legged)"
+    ],
+    "modelos_trending": [
+      "CyberBrick Wheeled-Legged RC Robot (TeraERoketsan, vol.13)",
+      "ATMACA Lamp (3D Paint Lab, vol.13)",
+      "BLOOM Wall Organizer (Nam Bao, vol.13)",
+      "USB Motorized Butterfly Figurine (Hodzinets, vol.14)",
+      "Cyber Loop Lamp (WLEDLightCore3D, vol.14)",
+      "Realistic Standing Stork 1:4 Scale (Dynamic Design Desk, vol.14)"
+    ],
+    "novidades": [
+      {
+        "titulo": "Parceria Meshy + MakerWorld — IA foto-para-modelo 3D",
+        "data": "2026-03-27",
+        "resumo": "Integracao de IA generativa no MakerLab: usuario tira foto de qualquer objeto e gera modelo 3D STL/3MF pronto para imprimir, com mapeamento automatico de cores para AMS. Custa 2 creditos MakerLab por exportacao. Powered by Meshy-6.",
+        "impacto_hayzer": "Democratiza entrada de nao-designers no mercado maker — novos usuarios sem experiencia CAD, oportunidade de captacao com messaging 'voce ja imprime, agora gerencie'"
+      },
+      {
+        "titulo": "Processo Pop Mart vs. Bambu Lab por modelos labubu",
+        "data": "2026-02-28",
+        "resumo": "Pop Mart processou Bambu Lab (Tribunal de Pudong, Shanghai) por hospedar modelos labubu sem autorizacao. Resultado imediato: busca 'labubu' no MakerWorld zerada. Modelos Disney e Harry Potter continuavam disponiveis.",
+        "impacto_hayzer": "Indireto — tensao de IP em plataformas de modelos 3D pode restringir criacao de makers. Monitorar."
+      }
+    ],
+    "usuarios_ativos_mensais": "~10 milhoes",
+    "total_modelos": "+1 milhao"
+  },
+  "mercado_livre": {
+    "status_coleta": "PARCIAL — HTTP 403 em URLs diretas. Dados via fontes indexadas.",
+    "categorias_dominantes": [
+      "filamento (PLA, PETG, ABS — domina volume)",
+      "impressoras (Bambu Lab, Creality, Elegoo)",
+      "servico de impressao 3D (mercado fragmentado, sellers 50-500 vendidos)",
+      "acessorios e pecas"
+    ],
+    "top_players_filamento": [
+      {"vendedor": "Voolt3D", "produto_destaque": "PLA 1kg", "preco": "R$59,00", "vendas": "+5.000"},
+      {"vendedor": "F3D (Filamentos 3D Brasil)", "produto_destaque": "PLA Premium 1kg", "preco": "R$99,90", "vendas": "top 20 proprio site"},
+      {"vendedor": "F3D", "produto_destaque": "PLA Silk Ouro Copa 1kg", "preco": "R$129,90", "vendas": "#1 bestseller proprio site"}
+    ],
+    "top_players_impressora": [
+      {"vendedor": "Bambu Lab/revendedores", "produto": "A1 Combo", "preco": "R$3.799 (39% OFF frequente)", "categoria": "multicolor mid-range"},
+      {"vendedor": "Creality/revendedores", "produto": "Ender-3 V3 SE", "preco": "R$1.614,90", "categoria": "entry-level"},
+      {"vendedor": "Creality/3D Fila", "produto": "K1C", "preco": "R$3.799", "categoria": "speed"}
+    ],
+    "servicos_impressao": [
+      {"vendedor": "AERO 3D PRINT", "estrelas": 3.9, "vendas": "+500"},
+      {"vendedor": "MIMO", "estrelas": 4.7, "vendas": "+50"}
+    ],
+    "insights": "ML dominado por filamentos nacionais com PLA entre R$59-130/kg. Bambu Lab A1 Combo liderou em impressoras mid-range 2026 com desconto frequente de 39%. Servicos de impressao por peca sao mercado altamente fragmentado — nenhum seller dominante."
+  },
+  "shopee": {
+    "status_coleta": "PARCIAL — renderizacao JS bloqueou fetch direto. Dados via fontes de terceiros.",
+    "categorias_dominantes": [
+      "impressoras FDM multicolor (carro-chefe de 2026)",
+      "filamentos PLA (alto giro, ticket baixo)",
+      "impressoras resina (Elegoo Mars/Saturn, nicho crescente)",
+      "acessorios"
+    ],
+    "top_produtos_impressora": [
+      {"produto": "Anycubic Kobra S1 Combo", "referencia": "uma das mais vendidas na Shopee 2026", "categoria": "multicolor"},
+      {"produto": "Bambu Lab A1 Combo", "preco_referencia": "R$4.769,10 (3D Fila) / R$3.799 (ML)", "categoria": "multicolor"},
+      {"produto": "Anycubic Kobra 3 V2", "nota": "intermediario popular sem multicolor"},
+      {"produto": "Bambu Lab A1 Mini Combo", "preco_referencia": "~R$2.800-3.200", "nota": "melhor porta de entrada 2026"}
+    ],
+    "insights": "Shopee e canal mais forte para importados chineses (Anycubic, Elegoo, Creality). Multicolor domina como feature de 2026. Flash sales e coins distorcem preco medio de mercado."
+  }
+}
