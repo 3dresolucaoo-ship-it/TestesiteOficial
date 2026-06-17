@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "routine": "concorrencia-diaria-light",
+    "data": "2026-06-17",
+    "hora_execucao": "21h BRT",
+    "status": "parcial",
+    "limitacoes": [
+      "Instagram bloqueou scraping direto (HTTP 429) — dados de perfil via search indexado",
+      "Reclame Aqui bloqueou acesso direto (HTTP 403) — dados via Google indexado",
+      "Instagram ficou fora do ar 12/06/2026 por ~4h — posts desse dia podem estar sub-indexados"
+    ]
+  },
+
+  "alertas": [
+    {
+      "prioridade": "ALTA",
+      "titulo": "Calc3D — concorrente direto com gestao completa detectado",
+      "descricao": "calc3d.com.br oferece calculadora + CRM + pedidos + estoque + materiais + producao. Feature set quase identico ao Hayzer. Preco e posicionamento ainda a verificar. Apareceu no top organico da busca 'calculadora custos impressao 3D brasil 2026'. Requer investigacao urgente do time.",
+      "fonte": "busca organica Google + landing calc3d.com.br (conteudo nao carregado, apenas title tag)"
+    },
+    {
+      "prioridade": "ALTA",
+      "titulo": "Apagao Meta 12/06 gerou janela de oportunidade narrativa",
+      "descricao": "Instagram, Facebook e WhatsApp ficaram fora do ar no dia 12/06/2026 por ~4h (falha em servidores europeus de autenticacao). Impacto direto em makers BR que dependem do Instagram como canal de vendas. Abertura para posicionar Hayzer como sistema independente de redes sociais — gestao que nao cai quando o Insta cai.",
+      "fonte": "mixvale.com.br, canaltech.com.br, seletronic.com.br, melhorinvestimento.net (12/06/2026)"
+    },
+    {
+      "prioridade": "MEDIA",
+      "titulo": "Bling ERP — instabilidade cronica documentada no Reclame Aqui",
+      "descricao": "Padrao consolidado: segundas-feiras o sistema cai ou fica lento, gerando prejuizo em faturamento. Reclamacoes indexadas com titulos como 'BLING ERP CAINDO E LENTO — Toda a Semana e a mesma Historia'. Empresa resolve 87.8% das reclamacoes mas com tempo medio de 9 dias 17h. Tema recorrente: 'a cada atualizacao surge pelo menos 1 problema novo'. Oportunidade de copy direta.",
+      "fonte": "reclameaqui.com.br/empresa/bling (indexado via Google, pagina direta bloqueada)"
+    }
+  ],
+
+  "instagram": {
+    "status_geral": "Dados de posts especificos indisponiveis — Instagram bloqueou fetch direto (429). Perfis confirmados via indexacao.",
+    "contas": [
+      {
+        "handle": "@3dlab_brasil",
+        "followers_estimados": "N/D",
+        "foco": "Hardware impressao 3D — impressoras, filamentos, resinas, cursos. BH + SP. Concorrente indireto (hardware, nao software).",
+        "posts_24h": "nao_coletado"
+      },
+      {
+        "handle": "@artbox3d",
+        "followers_estimados": "82K",
+        "posts_total": "715",
+        "foco": "Impressao 3D servico SP — modelagem, prototipagem, producao em escala. Concorrente indireto (servico B2B, nao software).",
+        "posts_24h": "nao_coletado",
+        "app_web": "app.artbox3d.com.br — tem sistema web proprio (rival potencial de gestao)"
+      },
+      {
+        "handle": "@3dprintacademy",
+        "followers_estimados": "51K",
+        "posts_total": "234",
+        "foco": "Educacao impressao 3D. Cursos. Oswaldo Salzano. Maior escola de imp3D da AL.",
+        "posts_24h": "nao_coletado"
+      },
+      {
+        "handle": "@3dgeekshow",
+        "followers_estimados": "129K",
+        "posts_total": "1710",
+        "foco": "Conteudo maker 3D. Murilo. Maior alcance organico da lista. Parceria com 3D Lab (filamento collab). Tem loja propria.",
+        "posts_24h": "nao_coletado"
+      },
+      {
+        "handle": "@appcustos3d",
+        "followers_estimados": "N/D",
+        "foco": "Nao encontrado como marca/app consolidada nos resultados de busca",
+        "posts_24h": "nao_coletado"
+      }
+    ],
+    "nota": "Apagao Meta 12/06 pode ter impactado volume de posts e engajamento desses perfis nos dias seguintes."
+  },
+
+  "reclame_aqui": {
+    "bling": {
+      "status_pagina": "Bloqueado (HTTP 403) — dados via indexacao Google",
+      "problema_principal": "Instabilidade e lentidao recorrente, especialmente segundas-feiras",
+      "temas_recorrentes": [
+        "Sistema cai toda semana nas segundas-feiras (pico de demanda)",
+        "Falhas de integracao com marketplaces (Shopee, e-commerce)",
+        "Controle de estoque nao sincroniza automaticamente",
+        "A cada atualizacao surge novo problema"
+      ],
+      "taxa_resolucao": "87.8%",
+      "tempo_medio_resposta": "9 dias 17 horas",
+      "periodo_dados": "outubro 2025 a marco 2026",
+      "oportunidade_hayzer": "Copy direta: 'Gestao que nao cai na segunda de vendas'"
+    },
+    "makerflow": {
+      "status": "Nao encontrado como empresa/produto no Reclame Aqui ou Google BR"
+    },
+    "3d_control": {
+      "status": "Nao encontrado como software de gestao maker no Reclame Aqui"
+    },
+    "appcustos3d": {
+      "status": "Nao encontrado como produto consolidado"
+    }
+  },
+
+  "concorrentes_novos_detectados": [
+    {
+      "nome": "Calc3D",
+      "url": "calc3d.com.br",
+      "descricao": "Calculadora de preco + CRM + pedidos + estoque + materiais + producao. Versao gratuita + PRO com gestao avancada e automacao.",
+      "nivel_ameaca": "ALTO — feature set equivalente ao Hayzer",
+      "preco": "desconhecido (landing nao carregou conteudo)",
+      "acao_recomendada": "CEO ou Marcos testar manualmente e comparar feature-a-feature com Hayzer"
+    },
+    {
+      "nome": "Precifi3D",
+      "url": "precifi3d.com",
+      "descricao": "Hibrido calculadora + marketplace. Planos: Starter (gratis), Pro (materiais ilimitados, PDF), Enterprise (equipe, suporte prioritario). Conecta clientes com fornecedores verificados.",
+      "nivel_ameaca": "MEDIO — marketplace nao e foco Hayzer, mas compete na calculadora e historico de projetos",
+      "preco": "Starter gratis, Pro e Enterprise com precos nao divulgados"
+    },
+    {
+      "nome": "HYPE BUILD 3D",
+      "url": "land.hypebuild3d.com.br",
+      "descricao": "Calculadora filamento + resina + taxas marketplaces. Sistema de gestao de vendas e faturamento. Funciona offline. Sync entre dispositivos. Backup criptografado.",
+      "nivel_ameaca": "MEDIO — foca em calculadora+vendas, sem CRM/producao/estoque completo",
+      "preco": "R$ 35/mes (desconto temporario para R$ 15/mes). 3 dias gratis.",
+      "destaque": "Clama 40% de aumento de margem no primeiro mes. Referencia para copy Hayzer."
+    }
+  ],
+
+  "posts_relevantes": [
+    {
+      "nota": "Dados de posts especificos das ultimas 24h nao foram coletados — Instagram bloqueou acesso direto. Proxima execucao deve tentar via web.instagram.com ou via SearchAPI/Apify se disponivel."
+    }
+  ],
+
+  "acao_recomendada": {
+    "para": "Marcos + Helena",
+    "prazo": "amanha 18/06",
+    "acao": "Testar o Calc3D (calc3d.com.br) manualmente — criar conta gratuita e mapear feature-a-feature versus Hayzer. Se tiver CRM + pedidos + producao + estoque funcional, ele e nosso principal concorrente direto no nicho. Determinar: preco deles, posicionamento, base de usuarios estimada e diferenciacao Hayzer (foco maker, tu/voce, design V4, empty states, golden path maker).",
+    "contexto": "Apareceu organicamente no top de buscas de 'calculadora custos impressao 3D brasil 2026' junto com recursos que vao alem de calculadora."
+  },
+
+  "sem_mudancas": false,
+  "resumo_executivo": "Dia com 2 alertas ALTOS: (1) Calc3D identificado como potencial concorrente direto com gestao completa — investigacao urgente necessaria. (2) Apagao Meta 12/06 gerou oportunidade narrativa para posicionamento Hayzer como gestao independente de redes sociais. Bling continua com reclamacoes cronicas de instabilidade — material para copy. Posts Instagram dos concorrentes nao foram coletados por bloqueio tecnico."
+}
