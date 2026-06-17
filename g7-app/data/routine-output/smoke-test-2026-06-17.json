@@ -1,0 +1,74 @@
+{
+  "date": "2026-06-17",
+  "hora_brt": "06:00",
+  "status": "ALERTA_AMARELO",
+  "rotas": {
+    "total_testadas": 4,
+    "ok": 3,
+    "falhas": [
+      {
+        "rota": "/calculadora/pro",
+        "status": 404,
+        "esperado": true,
+        "motivo": "ADR-024 (Calc Pro revogada 21/05/2026) — 14o dia consecutivo"
+      }
+    ],
+    "resultados": [
+      { "rota": "/", "status": 200, "ok": true },
+      { "rota": "/calculadora", "status": 200, "ok": true },
+      { "rota": "/waitlist", "status": 200, "ok": true, "nota": "client-side rendering — carregando JS ao capturar" },
+      { "rota": "/calculadora/pro", "status": 404, "ok": false, "esperado": true }
+    ]
+  },
+  "vercel": {
+    "deployment_producao": {
+      "id": "dpl_8ZLGkzGfFV6pr6jqEXWVscVbfP6C",
+      "sha": "863e071796e74c6af8a8b97c975c6f17a92510e6",
+      "sha_short": "863e071",
+      "commit": "monitoring: error-scan 2026-06-17",
+      "status": "READY",
+      "target": "production",
+      "idade": "<12h"
+    },
+    "deploys_24h": 20,
+    "erros_24h": 0,
+    "builds_travados": 0
+  },
+  "supabase": {
+    "projeto_id": "sqyrkisnllrgylnxwudu",
+    "status": "ACTIVE_HEALTHY",
+    "health_check": "OK",
+    "waitlist_leads": 3,
+    "novos_leads_hoje": 0,
+    "tabelas_criticas": {
+      "notifications": "OK",
+      "search_index": "OK"
+    }
+  },
+  "performance": {
+    "disponivel": false,
+    "motivo": "VERCEL_API_TOKEN nao configurado no ambiente de execucao",
+    "dias_sem_metricas": 27,
+    "lcp": null,
+    "inp": null,
+    "cls": null
+  },
+  "alertas": [
+    {
+      "severidade": "amarelo",
+      "tipo": "rota_404_esperada",
+      "mensagem": "/calculadora/pro retorna 404 por design (ADR-024) — nao e incidente"
+    },
+    {
+      "severidade": "amarelo",
+      "tipo": "performance_ausente",
+      "mensagem": "Core Web Vitals indisponiveis — VERCEL_API_TOKEN ausente ha 27 dias"
+    },
+    {
+      "severidade": "amarelo",
+      "tipo": "leads_parados",
+      "mensagem": "0 novos leads em D+4 pos soft launch (13/06). Launch publico em 10 dias (27/06). Total: 3 leads."
+    }
+  ],
+  "contexto": "D+4 pos soft launch 13/06. Launch publico 27/06 (10 dias). Supabase segunda instancia (ayla) ACTIVE_HEALTHY mas nao auditada neste teste."
+}
