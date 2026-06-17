@@ -1,0 +1,110 @@
+{
+  "data": "2026-06-16",
+  "rotina": "pesquisa-concorrencia-diaria",
+  "fontes_consultadas": [
+    "WebSearch (Google indexado)",
+    "Reclame Aqui (via busca indexada)",
+    "Instagram (bloqueado sem login - dados via busca publica)"
+  ],
+  "limitacoes": [
+    "Instagram bloqueia acesso direto sem autenticacao (403/429) - dados de posts das 24h nao acessiveis via scraping publico",
+    "Reclame Aqui retorna 403 em acesso direto - dados via busca indexada do Google",
+    "appcustos3d nao encontrado em nenhuma fonte - possivel conta inexistente ou muito pequena",
+    "MakerFlow, PrintWorks3D, ZoomCalc3D, Custos3D nao encontrados no Reclame Aqui"
+  ],
+  "alertas": [
+    {
+      "nivel": "ALTO",
+      "titulo": "Maker Market recebeu R$ 1 milhao de investimento",
+      "detalhe": "Startup do ecossistema maker 3D BR com aporte de R$ 1mi liderado por Eder Medeiros (fundador Melhor Envio, vendido por R$ 83mi pra Locaweb). Modelo: marketplace que conecta designers, makers e lojistas de e-commerce. Base: Pelotas RS. Catalogo: ~10 mil modelos. Nao e concorrente direto do Hayzer (foco em producao on-demand/marketplace, nao gestao de negocio), mas sinaliza que investidor sofisticado enxerga o ecossistema maker 3D BR como oportunidade real. Risco medio prazo: se pivotar pra gestao, entra no nosso territorio.",
+      "fonte": "Startupi via Google",
+      "url": "https://startupi.com.br/maker-market-investimento-de-1-milhao/",
+      "acao_sugerida": "Marcos monitorar Maker Market mensalmente. Helena avaliar se parceria B2B faz sentido (eles tem producao, a gente tem gestao)."
+    },
+    {
+      "nivel": "MEDIO",
+      "titulo": "Bling ERP com falhas sistemicas de integracao Mercado Livre em maio-junho 2026",
+      "detalhe": "Multiplas reclamacoes recentes no Reclame Aqui confirmam padrao: sincronizacao de estoque quebra com ML, suporte demora dias pra responder e so da respostas genericas, clientes de 4+ anos cancelando. Titulos recentes: 'Falha na sincronizacao de estoque Bling com Mercado Livre gera vendas erradas e reputacao prejudicada', 'Sistema Bling instavel, com erros de sincronizacao e suporte ineficiente'. Isso e janela de captacao direta.",
+      "fonte": "Reclame Aqui via busca indexada",
+      "acao_sugerida": "Carla criar copy comparativo Hayzer vs Bling focando em suporte real + estoque confiavel. Usar como argumento de vendas no soft launch 13/06."
+    },
+    {
+      "nivel": "BAIXO",
+      "titulo": "Bling ainda nao adaptou reforma tributaria 2026 (IBS/CBS)",
+      "detalhe": "Reclamacao especifica sobre falta de adequacao do Bling a reforma tributaria (IBS e CBS) para produtos imunes. Para makers que emitem NF, isso e risco fiscal real. Hayzer nao tem modulo fiscal proprio, mas pode usar isso como argumento pra diferenciar na comunicacao (simplicidade vs complexidade do ERP generico).",
+      "fonte": "Reclame Aqui via busca indexada",
+      "acao_sugerida": "Monitorar se isso vira volume. Nao agir agora."
+    }
+  ],
+  "instagram": {
+    "status": "dados_limitados",
+    "nota": "Instagram bloqueia scraping publico. Dados abaixo sao perfis gerais, sem posts especificos das 24h.",
+    "contas": [
+      {
+        "handle": "@3dlab_brasil",
+        "seguidores": "83K",
+        "posts_total": 851,
+        "posts_24h": "nao_acessivel",
+        "observacao": "Tem tab /reels ativo. Foco em impressoras, filamentos, cursos e B2B via @3dlab.pro."
+      },
+      {
+        "handle": "@artbox3d",
+        "seguidores": "82K",
+        "posts_total": null,
+        "posts_24h": "nao_acessivel",
+        "observacao": "Impressao 3D e Modelagem em Sao Paulo."
+      },
+      {
+        "handle": "@3dgeekshow",
+        "seguidores": "129K",
+        "posts_total": 1710,
+        "posts_24h": "nao_acessivel",
+        "observacao": "Maior conta da lista. Conteudo educativo sobre impressao 3D."
+      },
+      {
+        "handle": "@3dprintacademy",
+        "seguidores": "51K",
+        "posts_total": 234,
+        "posts_24h": "nao_acessivel",
+        "observacao": "Foco em ensino de impressao 3D."
+      },
+      {
+        "handle": "@appcustos3d",
+        "seguidores": "nao_encontrado",
+        "posts_24h": "nao_encontrado",
+        "observacao": "Conta nao encontrada em nenhuma busca. Possivel que nao exista ou seja muito pequena."
+      }
+    ]
+  },
+  "reclame_aqui": {
+    "bling": {
+      "padrao_dominante": "Falha integracao estoque Mercado Livre + suporte ineficiente",
+      "volume_estimado": "alto (multiplas reclamacoes maio-junho 2026)",
+      "reclamacoes_destaque": [
+        "Falha na sincronizacao de estoque Bling com Mercado Livre gera vendas erradas e reputacao prejudicada; suporte lento e respostas genericas",
+        "Sistema Bling instavel, com erros de sincronizacao e suporte ineficiente",
+        "Bling nao atualiza estoque nas integracoes e atendimento e pessimo",
+        "Falta de adequacao do Bling a nova reforma tributaria (IBS e CBS)"
+      ]
+    },
+    "makerflow": "nao_encontrado_no_reclame_aqui",
+    "3d_control": "nao_encontrado_no_reclame_aqui",
+    "appcustos3d": "nao_encontrado_no_reclame_aqui",
+    "printworks3d": "nao_encontrado_no_reclame_aqui",
+    "zoomcalc3d": "nao_encontrado_no_reclame_aqui",
+    "custos3d": "nao_encontrado_no_reclame_aqui"
+  },
+  "posts_relevantes": [
+    {
+      "nota": "Sem acesso a posts especificos das 24h por bloqueio do Instagram. Recomendado: CEO checar manualmente as contas listadas ou integrar token Instagram Basic Display API no G7 app futuro."
+    }
+  ],
+  "acao_recomendada": {
+    "responsavel": "Marcos + Helena",
+    "prazo": "antes soft launch 13/06",
+    "descricao": "Usar as dores do Bling (estoque ML quebrado, suporte demorado) como argumento central na copy do soft launch. O Rafael maker nao quer um ERP generico que quebra com Mercado Livre - quer algo feito pra ele. Paralelamente, Helena mapear Maker Market como alerta estrategico de medio prazo (investidor serio no ecossistema).",
+    "copy_sugerida_carla": "Enquanto makers reclamam que o Bling some com seu estoque do ML, o Hayzer foi feito de raiz pra quem vende com impressora 3D. Sem integracao quebrada, sem suporte generico."
+  },
+  "proximo_monitoramento": "2026-06-17",
+  "nota_infraestrutura": "Caminho OneDrive (Contextos Projetos/10 - Concorrencia/_Timeline mudancas.md) nao acessivel em ambiente remoto. Arquivo alternativo salvo em g7-app/data/routine-output/concorrencia-timeline-append.md"
+}
