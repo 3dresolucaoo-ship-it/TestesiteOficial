@@ -1,0 +1,42 @@
+{
+  "date": "2026-06-16",
+  "generated_at": "2026-06-16T09:00:00-03:00",
+  "routine": "waitlist-digest-diario",
+  "ultimas_24h": {
+    "total_novos": 0,
+    "completaram_etapa2": 0,
+    "pct_etapa2": null,
+    "avg_min_etapa1_para_etapa2": null,
+    "por_utm_source": []
+  },
+  "acumulado": {
+    "total_waitlist": 3,
+    "ultimo_lead_em": "2026-05-23",
+    "dias_sem_novo_lead": 24,
+    "email_confirmado": 0,
+    "perfil_completo_etapa2": 0,
+    "pct_etapa2_acumulado": 0,
+    "por_utm_source": [
+      { "utm_source": null, "label": "direct/sem_utm", "total": 3, "pct": 100.0 }
+    ]
+  },
+  "tendencia_7d": {
+    "novos_ultimos_7d": 0,
+    "novos_7d_anteriores": 0,
+    "variacao_pct": null,
+    "tendencia": "parada"
+  },
+  "alertas": [
+    "CRITICO: zero leads nos ultimos 24 dias (ultimo: 23/05/2026)",
+    "CRITICO: nenhum UTM rastreado - canal de aquisicao desconhecido",
+    "CRITICO: 0 de 3 leads com perfil completo (etapa 2 = 0%)",
+    "CRITICO: 0 emails confirmados em toda a base",
+    "ATENCAO: soft launch publico em 11 dias (27/06) com apenas 3 leads"
+  ],
+  "acoes_recomendadas": [
+    "Ativar grupo WhatsApp Hayzer Beta HOJE (post #1 do Marcos esta pronto)",
+    "Publicar post no LinkedIn com link UTM rastreado (utm_source=linkedin)",
+    "Verificar se formulario landing esta funcionando (3 leads sem email_confirmed sugere possivel bug no fluxo de confirmacao)",
+    "Adicionar UTM obrigatorio em todos os links de captacao antes do lancamento"
+  ]
+}
