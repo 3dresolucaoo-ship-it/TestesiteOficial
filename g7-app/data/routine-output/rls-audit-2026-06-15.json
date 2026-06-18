@@ -1,0 +1,151 @@
+{
+  "audit_date": "2026-06-15",
+  "project_id": "sqyrkisnllrgylnxwudu",
+  "project_name": "Hayzer (hayzer.com.br)",
+  "executor": "routine-rls-audit",
+  "summary": {
+    "total_tables": 26,
+    "rls_enabled": 26,
+    "rls_enabled_pct": 100,
+    "tables_with_zero_policies": 3,
+    "total_policies": 43,
+    "security_definer_functions": 7,
+    "tables_with_project_id_filter": 0,
+    "anon_grants_on_all_tables": true
+  },
+  "gaps_criticos": [
+    {
+      "id": "GAP-01",
+      "severidade": 4,
+      "tabela": "N/A - funcao",
+      "funcao": "process_webhook_atomic",
+      "tipo": "SECURITY DEFINER sem validacao de ownership",
+      "descricao": "Funcao SECURITY DEFINER aceita p_project_id como parametro externo sem verificar se o project_id pertence ao chamador. Permite potencial injecao cross-tenant via webhook: atacante chama RPC com project_id de outra empresa e insere dados no tenant alheio.",
+      "fix_sql": "-- Adicionar validacao dentro da funcao:\n-- IF NOT EXISTS (SELECT 1 FROM projects WHERE id = p_project_id AND user_id = auth.uid()) THEN RAISE EXCEPTION 'unauthorized'; END IF;"
+    },
+    {
+      "id": "GAP-02",
+      "severidade": 4,
+      "tabela": "N/A - funcao",
+      "funcao": "set_active_payment_config",
+      "tipo": "SECURITY DEFINER com p_user_id parametrizavel",
+      "descricao": "Funcao SECURITY DEFINER aceita p_user_id como entrada. Se chamada por usuario autenticado com user_id de outro usuario, pode alterar configuracao de pagamento ativa de outro tenant. Risco alto pre-launch com Stripe Connect.",
+      "fix_sql": "-- Adicionar validacao dentro da funcao:\n-- IF p_user_id != auth.uid() THEN RAISE EXCEPTION 'forbidden'; END IF;"
+    },
+    {
+      "id": "GAP-03",
+      "severidade": 3,
+      "tabela": "api_rate_limits",
+      "tipo": "RLS habilitada sem nenhuma policy",
+      "descricao": "RLS habilitada mas 0 policies = acesso implicitamente negado para todos os roles (anon, authenticated). Se alguma Server Action ou Edge Function acessa esta tabela via role nao-service, falha silenciosamente.",
+      "fix_sql": "-- Se acesso deve ser negado (intencional via SECURITY DEFINER apenas):\n-- Documentar explicitamente. Sem SQL necessario.\n-- Se acesso autenticado deve ser permitido:\nCREATE POLICY \"rate_limits_own\" ON public.api_rate_limits\n  FOR ALL TO authenticated\n  USING (auth.uid() = user_id)\n  WITH CHECK (auth.uid() = user_id);"
+    },
+    {
+      "id": "GAP-04",
+      "severidade": 3,
+      "tabela": "email_sequence_log",
+      "tipo": "RLS habilitada sem nenhuma policy",
+      "descricao": "Tabela criada 03/06 para cron D+1/D+3/D+7. RLS habilitada mas 0 policies. Se cron Vercel usa service_role key: OK (bypassa RLS). Se usa anon/authenticated: INSERT falha silenciosamente e emails nao sao registrados.",
+      "fix_sql": "-- Se cron usa service_role (recomendado): nao precisa policy.\n-- Se precisar acesso autenticado:\nCREATE POLICY \"email_log_own\" ON public.email_sequence_log\n  FOR ALL TO authenticated\n  USING (auth.uid() = user_id)\n  WITH CHECK (auth.uid() = user_id);"
+    },
+    {
+      "id": "GAP-05",
+      "severidade": 3,
+      "tabela": "webhook_events",
+      "tipo": "RLS habilitada sem nenhuma policy",
+      "descricao": "process_webhook_atomic e SECURITY DEFINER e pode escrever sem RLS. Mas leituras de webhook_events por outros caminhos sao bloqueadas. Verificar se dashboard admin precisa ler esta tabela.",
+      "fix_sql": "-- Se somente process_webhook_atomic escreve (via SECURITY DEFINER): OK.\n-- Se admin dashboard precisa ler:\nCREATE POLICY \"webhook_events_admin_read\" ON public.webhook_events\n  FOR SELECT TO authenticated\n  USING (EXISTS (\n    SELECT 1 FROM auth.users u\n    WHERE u.id = auth.uid()\n    AND ((u.raw_app_meta_data->>'is_admin')::boolean = true)\n  ));"
+    },
+    {
+      "id": "GAP-06",
+      "severidade": 3,
+      "tabela": "search_index (materialized view)",
+      "tipo": "Materialized view exposta via API sem RLS",
+      "descricao": "Materialized view public.search_index acessivel por anon e authenticated via PostgREST sem nenhuma restricao RLS. Pode expor dados privados de busca de todos os tenants para qualquer usuario autenticado.",
+      "fix_sql": "-- Opcao 1: Mover pra schema privado (nao exposto via PostgREST):\n-- ALTER MATERIALIZED VIEW public.search_index SET SCHEMA private;\n-- Opcao 2: Revogar acesso direto:\nREVOKE SELECT ON public.search_index FROM anon, authenticated;"
+    },
+    {
+      "id": "GAP-07",
+      "severidade": 3,
+      "tabela": "TODAS (26 tabelas)",
+      "tipo": "Nenhuma policy tem filtro project_id",
+      "descricao": "100% das policies filtram apenas por user_id. Em multi-tenant com multiplos projetos por usuario (ex: usuario tem projeto Loja A e Loja B), RLS nao impede cross-project data leak. Isolamento de projeto depende EXCLUSIVAMENTE da camada de aplicacao (services/). Um bug em qualquer service que omita o filtro project_id expoe dados de todos os projetos do usuario.",
+      "fix_sql": "-- Exemplo para tabela 'orders' com project_id:\n-- DROP POLICY orders_own ON public.orders;\n-- CREATE POLICY orders_project_own ON public.orders\n--   FOR ALL TO authenticated\n--   USING (auth.uid() = user_id AND project_id = current_setting('app.current_project_id', true)::uuid)\n--   WITH CHECK (auth.uid() = user_id AND project_id = current_setting('app.current_project_id', true)::uuid);\n-- NOTA: requer set_config('app.current_project_id', ...) antes de cada query via RPC ou SET LOCAL."
+    }
+  ],
+  "alertas_amarelos": [
+    {
+      "id": "WARN-01",
+      "tipo": "SECURITY DEFINER executavel por anon",
+      "funcao": "create_catalog_lead",
+      "descricao": "Funcao SECURITY DEFINER chamavel por anon via /rest/v1/rpc/create_catalog_lead. Provavelmente intencional (catalogo publico aceita leads), mas confirmar que a funcao valida p_catalog_slug antes de inserir.",
+      "acao": "Auditar corpo da funcao para confirmar validacao de slug vs catalog.is_public=true"
+    },
+    {
+      "id": "WARN-02",
+      "tipo": "waitlist_public_insert policy sempre true",
+      "tabela": "waitlist_leads",
+      "descricao": "Policy WITH CHECK (true) permite qualquer anon inserir na waitlist sem validacao de conteudo. Sem rate limit no banco = risco de spam. Mitigado por api_rate_limits (se funcionar).",
+      "acao": "Confirmar que api_rate_limits esta sendo usado como gate antes do INSERT"
+    },
+    {
+      "id": "WARN-03",
+      "tipo": "Functions com search_path mutavel",
+      "funcoes": ["handle_new_user", "update_payment_configs_updated_at", "touch_payment_configs_updated_at"],
+      "descricao": "search_path mutavel = risco de search_path injection. Um atacante que consiga criar objetos no schema public pode hijack essas funcoes.",
+      "fix_sql": "ALTER FUNCTION public.handle_new_user() SET search_path = public, pg_catalog;\nALTER FUNCTION public.update_payment_configs_updated_at() SET search_path = public, pg_catalog;\nALTER FUNCTION public.touch_payment_configs_updated_at() SET search_path = public, pg_catalog;"
+    },
+    {
+      "id": "WARN-04",
+      "tipo": "Buckets publicos com listing habilitado",
+      "buckets": ["inventory-images", "products-images"],
+      "descricao": "Buckets publicos com SELECT policy broad permitem listar TODOS os arquivos (nao apenas acessar por URL direta). Um anon pode enumerar todas as imagens de todos os tenants.",
+      "acao": "Restringir SELECT policy para paths especificos ou desabilitar listing"
+    },
+    {
+      "id": "WARN-05",
+      "tipo": "Leaked password protection desabilitada",
+      "descricao": "Supabase Auth nao verifica senhas contra HaveIBeenPwned. Usuarios podem cadastrar senhas comprometidas. Habilitar no dashboard Auth > Security.",
+      "acao": "Habilitar em Supabase Dashboard > Authentication > Security > Leaked Password Protection"
+    },
+    {
+      "id": "WARN-06",
+      "tipo": "profiles sem UPDATE/DELETE policy",
+      "tabela": "profiles",
+      "descricao": "profiles tem apenas INSERT e SELECT. UPDATE e DELETE bloqueados. Se perfil pode ser editado no app, o caminho atual deve ser via SECURITY DEFINER function. Confirmar que atualizacao de perfil nao esta silenciosamente falhando.",
+      "acao": "Verificar se /settings ou similar consegue salvar mudancas de perfil"
+    },
+    {
+      "id": "WARN-07",
+      "tipo": "Policies duplicadas",
+      "tabelas": ["payment_configs (8 policies onde 4 bastam)", "portfolios (2 ALL identicas)", "portfolio_items (2 ALL identicas)"],
+      "descricao": "Policies redundantes aumentam superficie de analise e podem gerar comportamento confuso em auditorias futuras. Nao e risco de seguranca mas gera ruido.",
+      "acao": "Cleanup cosmetic: remover policies *_own duplicadas de payment_configs e portfolios"
+    },
+    {
+      "id": "WARN-08",
+      "tipo": "Extension citext no schema public",
+      "descricao": "Extension citext instalada no schema public em vez de schema dedicado. Menor risco mas contrario a best practice Supabase.",
+      "acao": "Baixa prioridade - mover pos-launch se necessario"
+    }
+  ],
+  "security_definer_functions_inventario": [
+    {"nome": "rls_auto_enable", "risco": "baixo", "nota": "funcao administrativa"},
+    {"nome": "create_catalog_lead", "risco": "medio", "nota": "executavel por anon - ver WARN-01"},
+    {"nome": "refresh_search_index", "risco": "baixo", "nota": "manutencao do search_index"},
+    {"nome": "update_user_settings_updated_at", "risco": "baixo", "nota": "trigger de timestamp"},
+    {"nome": "handle_new_user", "risco": "baixo-medio", "nota": "trigger new user - search_path mutavel (WARN-03)"},
+    {"nome": "process_webhook_atomic", "risco": "ALTO", "nota": "ver GAP-01 - aceita project_id externo"},
+    {"nome": "set_active_payment_config", "risco": "ALTO", "nota": "ver GAP-02 - aceita user_id externo"}
+  ],
+  "diff_vs_semana_anterior": {
+    "nota": "Primeira execucao desta rotina - sem snapshot anterior para comparacao",
+    "policies_removidas": 0,
+    "policies_adicionadas": "N/A - baseline estabelecido nesta execucao",
+    "proxima_execucao": "2026-06-22"
+  },
+  "anon_grants": {
+    "tabelas_com_grants_anon": 26,
+    "nota": "Todos os 26 tables tem FULL grants para anon (SELECT/INSERT/UPDATE/DELETE). Padrao Supabase via GRANT ALL. RLS policies sao a unica barreira. Tabelas com 0 policies (api_rate_limits, email_sequence_log, webhook_events) sao implicitamente bloqueadas pelo proprio RLS."
+  }
+}
