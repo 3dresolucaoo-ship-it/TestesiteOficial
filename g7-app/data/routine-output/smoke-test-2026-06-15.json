@@ -1,0 +1,91 @@
+{
+  "date": "2026-06-15",
+  "hora_brt": "06:00",
+  "status": "ALERTA_AMARELO",
+  "checked_at": "2026-06-15T09:11Z",
+  "routes": {
+    "hayzer_com_br": {
+      "status_webfetch": 503,
+      "status_vercel_mcp": 200,
+      "ok": true,
+      "note": "503 via WebFetch = bot-protection (Cloudflare/WAF). 200 confirmado via Vercel MCP autenticado. Site funcionando."
+    },
+    "calculadora": {
+      "status_webfetch": 200,
+      "ok": true,
+      "note": "200 OK via WebFetch e Vercel runtime log (09:06:19 UTC)"
+    },
+    "waitlist": {
+      "status_webfetch": 503,
+      "status_vercel_mcp": 200,
+      "ok": true,
+      "note": "503 via WebFetch = bot-protection. 200 via Vercel MCP. Pagina retorna NEXT_REDIRECT para / (possivel intencional - waitlist embutida na homepage)"
+    },
+    "calculadora_pro": {
+      "status_webfetch": 503,
+      "ok": false,
+      "note": "503 via WebFetch. Era 404 esperado (ADR-024, Calc Pro revogada). Nao confirmado via Vercel MCP. Pode ser 404 bot-mascarado ou mudanca de status. 12o dia sem confirmacao de 404 esperado."
+    }
+  },
+  "routes_confirmed_ok": "3/4 (/, /calculadora, /waitlist confirmadas. /calculadora/pro inconclusivo.)",
+  "alerta_smoke_tool": "WebFetch agora bloqueado em 3/4 rotas (ontem 1/4). Bot-protection escopo expandiu. Smoke test via WebFetch menos confiavel — Vercel MCP como fallback necessario.",
+  "vercel": {
+    "production_sha": "6f5ce76",
+    "production_sha_full": "6f5ce763dffac2825d2f2004a44328f0cc1560d7",
+    "production_deploy_id": "dpl_9xw6QLLYbgKfzkgQ9Bo7yyXwLfRe",
+    "production_commit_msg": "monitoring: error-scan 2026-06-15",
+    "production_status": "READY",
+    "production_target": "production",
+    "production_since_utc": "2026-06-15T01:06Z",
+    "production_age_hours": 8,
+    "deploys_listed": 20,
+    "deploys_errors": 0,
+    "deploys_note": "Todos 20 listados com state READY. Novo deploy em main hoje (vs 07cc8c0 de 11/06 nos ultimos 4 dias). Causa: commit monitoring/error-scan-2026-06-15.md.",
+    "project_live": false
+  },
+  "supabase": {
+    "project_status": "ACTIVE_HEALTHY",
+    "health_check": "OK",
+    "waitlist_leads_total": 3,
+    "waitlist_leads_new_24h": 0,
+    "notifications_table": true,
+    "search_index_exists": true,
+    "search_index_note": "Existe via to_regclass. Nao aparece em information_schema.views (e tabela, nao view). Persistente desde 11/06."
+  },
+  "performance": {
+    "available": false,
+    "reason": "VERCEL_API_TOKEN ausente",
+    "consecutive_days_missing": 25,
+    "lcp": null,
+    "inp": null,
+    "cls": null
+  },
+  "sentry": {
+    "note": "sentry-release=hayzer@6f5ce76 visivel no HTML — Sentry esta no codigo. DSN conectado ao projeto prod? Ver error-scan-2026-06-15.md."
+  },
+  "alerts": [
+    {
+      "severity": "yellow",
+      "item": "webfetch_bot_protection_expandido",
+      "msg": "WebFetch agora bloqueado em /, /waitlist, /calculadora/pro (503). Ontem so /calculadora/pro era bloqueado. Possivel endurecimento de WAF/bot-protection. Futuras 503 via WebFetch nao necessariamente indicam outage real — verificar sempre via Vercel MCP."
+    },
+    {
+      "severity": "yellow",
+      "item": "calculadora_pro_inconclusivo",
+      "msg": "/calculadora/pro nao confirmado via Vercel MCP. Era 404 esperado (ADR-024). Retornou 503 via WebFetch (12o dia sem confirmacao de 404 ADR-024). Verificar manualmente se necessario."
+    },
+    {
+      "severity": "yellow",
+      "item": "performance_token_ausente",
+      "msg": "VERCEL_API_TOKEN ausente ha 25 dias consecutivos. Core Web Vitals indisponiveis."
+    }
+  ],
+  "notes": [
+    "waitlist_leads: 3 (inalterado, 0 novos em D+2 pos soft launch 13/06 — ainda esperado).",
+    "Novo deploy em producao hoje (6f5ce76, ~8h): positivo, pipeline funcionando.",
+    "/waitlist retorna NEXT_REDIRECT para / via Vercel MCP — pode ser intencional (waitlist embutida na homepage landing). Checar comportamento real no browser.",
+    "Sentry release tag visivel no HTML da producao (hayzer@6f5ce76). DSN conectado?"
+  ],
+  "context": "D+2 pos soft launch (13/06). Grupo WhatsApp Beta ativo. Launch publico em 12 dias (27/06).",
+  "rollback_cmd": "vercel rollback dpl_9xw6QLLYbgKfzkgQ9Bo7yyXwLfRe --team team_JPZ2UXx1CVIIr20I4V1u9uID"
+}
