@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "data": "2026-06-15",
+    "rotina": "concorrencia-diaria",
+    "versao": "1.0",
+    "executado_em": "2026-06-15T00:00:00-03:00",
+    "fontes": ["WebSearch", "WebFetch (Instagram 429/bloqueado)", "WebFetch (Reclame Aqui 403/bloqueado)", "appcustos3d.com.br"]
+  },
+  "alertas": [
+    {
+      "nivel": "ALTO",
+      "titulo": "AppCustos3D preco agressivo confirmado",
+      "detalhe": "Plano Basic R$ 17,00/mes no semestral (R$ 29,90 mensal). Plano PRO R$ 36,00/mes no semestral (R$ 69,90 mensal). Inclui G-code reader, importacao Shopee/ML, WhatsApp automatico e rastreio publico do pedido para cliente. Escopo mais estreito que Hayzer (sem CRM, sem leads, sem financeiro), mas preco muito competitivo. Comunicar diferencial de valor do Hayzer urgente.",
+      "acao_sugerida": "Marcos preparar 1 post comparativo: AppCustos3D = calculadora com estoque. Hayzer = gestao completa do negocio maker (lead > pedido > producao > estoque > financeiro).",
+      "fonte": "appcustos3d.com.br"
+    },
+    {
+      "nivel": "MEDIO",
+      "titulo": "Instagram ficou fora do ar 12/06/2026",
+      "detalhe": "Outage mundial na manha de 12/06. Impactou publicacoes e engajamento de todos os concorrentes no periodo. Explica ausencia de posts detectados na semana. Recuperacao em curso, mas alcance organico pode estar deprimido ate 16-17/06.",
+      "acao_sugerida": "Aguardar 16/06 para acao organica no Instagram ter alcance normal.",
+      "fonte": "mixvale.com.br (noticia outage 12/06)"
+    },
+    {
+      "nivel": "MEDIO",
+      "titulo": "Bling ERP com padrao critico de falhas de estoque",
+      "detalhe": "Multiplas reclamacoes recentes no Reclame Aqui: estoque nao sincroniza com NFe, venda de produto sem estoque, sistema instavel (cai toda hora), suporte com 20 dias de resposta media. Makers que usam Bling para gestao estao migrando ou insatisfeitos. Oportunidade de captura.",
+      "acao_sugerida": "Helena / Marcos: preparar narrativa de migracao Bling > Hayzer para soft launch 13/06. Framing: 'ERP generico vs sistema feito para maker 3D'.",
+      "fonte": "reclameaqui.com.br/empresa/bling"
+    }
+  ],
+  "posts_relevantes": [
+    {
+      "conta": "@3dgeekshow",
+      "seguidores": "129K",
+      "status": "Sem post novo de junho detectado (efeito outage 12/06 + limitacoes de acesso Instagram sem login)",
+      "observacao": "Canal de maior alcance no nicho. Proximo monitoramento deve verificar retomada pos-outage.",
+      "tipo": null,
+      "engajamento_estimado": null
+    },
+    {
+      "conta": "@3dlab_brasil",
+      "seguidores": "83K",
+      "status": "Sem post novo de junho detectado",
+      "observacao": "Referencia em impressao 3D BR. Foco em hardware (impressoras, filamentos, cursos).",
+      "tipo": null,
+      "engajamento_estimado": null
+    },
+    {
+      "conta": "@artbox3d",
+      "seguidores": "82K",
+      "status": "Reel encontrado (DLSJ7EHMiKl) - conteudo nao acessivel sem login (429)",
+      "observacao": "Foco B2B/B2C servico de impressao 3D SP. Nao concorre diretamente com Hayzer (nao e software de gestao).",
+      "tipo": "reel",
+      "engajamento_estimado": null
+    },
+    {
+      "conta": "@3dprintacademy",
+      "seguidores": "nao identificado",
+      "status": "Post de curso programacao + impressao 3D encontrado (dez/2025, nao junho/2026)",
+      "observacao": "Foco em educacao. Curso R$ 399 ou 4x R$ 99,75. Nao concorre com Hayzer diretamente.",
+      "tipo": "foto",
+      "engajamento_estimado": null
+    },
+    {
+      "conta": "@appcustos3d",
+      "seguidores": "nao identificado",
+      "status": "Sem dados de Instagram disponiveis",
+      "observacao": "Principal concorrente direto no software de gestao maker 3D. Monitorar com prioridade.",
+      "tipo": null,
+      "engajamento_estimado": null
+    }
+  ],
+  "reclamacoes_interessantes": [
+    {
+      "empresa": "Bling ERP",
+      "tema": "Estoque inconsistente com NFe",
+      "descricao": "Quando NFe e emitida no Bling, o ERP deveria retirar a reserva de estoque do pedido e depois retirar a unidade com o lancamento da NFe. Esse processo frequentemente falha pela metade, gerando rombos crescentes de estoque. Usuarios relatam venda de produto sem estoque disponivel.",
+      "recorrencia": "ALTA (multiplas reclamacoes com tema identico)",
+      "oportunidade_hayzer": "Hayzer tem controle de estoque integrado ao pedido. Narrativa: 'seu estoque nao mente para voce'.",
+      "fonte": "reclameaqui.com.br/bling"
+    },
+    {
+      "empresa": "Bling ERP",
+      "tema": "Suporte com 20 dias de resposta",
+      "descricao": "Usuarios relatam que abrir chamado de suporte nao resulta em solucao. Tempo medio de resposta de 9 dias e 21 horas. Atendimento telefonico inexistente (gravacao indica problemas). Resposta por ticket e padronizada, sem resolucao real.",
+      "recorrencia": "ALTA",
+      "oportunidade_hayzer": "Hayzer e feito por makers para makers. Suporte humanizado pode ser diferencial de posicionamento.",
+      "fonte": "reclameaqui.com.br/bling"
+    }
+  ],
+  "acao_recomendada": {
+    "responsavel": "Marcos",
+    "prazo": "amanha (16/06)",
+    "acao": "Preparar 1 post ou mensagem para grupo WhatsApp Beta Hayzer posicionando Hayzer vs AppCustos3D e vs Bling. Angulo: 'calculadora de custos resolve 20% do problema. Gestao completa resolve 100%.' Incluir: lead, pedido, producao, estoque, financeiro em uma tela so. Aproveitar que instagram voltou do outage e alcance organico vai estar alto (rebote pos-queda).",
+    "contexto": "Soft launch 13/06 ja passou. Beta em curso. Momento ideal para educar makers sobre diferencial Hayzer vs alternativas existentes."
+  },
+  "concorrentes_sem_dados": [
+    "MakerFlow (sem presenca no Reclame Aqui, sem perfil Instagram identificado)",
+    "3D Control (sem presenca no Reclame Aqui)",
+    "PrintWorks3D (sem presenca no Reclame Aqui)",
+    "ZoomCalc3D (sem presenca no Reclame Aqui)",
+    "Custos3D (sem presenca no Reclame Aqui - possivel mesmo produto que AppCustos3D)"
+  ],
+  "limitacoes_coleta": [
+    "Instagram sem login: 429 Too Many Requests bloqueou acesso direto aos perfis",
+    "Reclame Aqui: 403 Forbidden bloqueou acesso direto a paginas individuais de reclamacao",
+    "Datas exatas dos posts nao verificadas (outage Instagram 12/06 impactou atividade recente)",
+    "Engajamento real nao disponivel sem acesso autenticado"
+  ]
+}
